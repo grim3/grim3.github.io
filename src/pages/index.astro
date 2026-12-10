@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+---
+
+<Layout>
+  <h1>Welcome</h1>
+  <p>Thoughts on cybersecurity, technology, and emergent threats.</p>
+
+  <hr class="section-divider">
+
+  <h2>Latest Articles</h2>
+  {posts.map((post) => (
+    <a href={`/posts/${post.slug}/`} class="article-link">
+      <span class="article-date">{new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.description || 'Read more...'}</p>
+    </a>
+  ))}
+
+  <hr class="section-divider">
+
+  <h2>Research & Presentations</h2>
+  <p>Coming soon...</p>
+</Layout>

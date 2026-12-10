@@ -1,10 +1,19 @@
+---
+interface Props {
+  title?: string;
+  date?: string;
+}
+
+const { title = "grim3", date } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A collection of articles and research on cybersecurity and technology.">
-  <title>grim3</title>
+  <title>{title}</title>
   <style>
     * {
       margin: 0;
@@ -147,6 +156,13 @@
       margin-top: 0;
     }
 
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
     p {
       margin-bottom: var(--space-md);
       color: var(--text-secondary);
@@ -188,6 +204,44 @@
       color: var(--text);
     }
 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    table th,
+    table td {
+      border: 1px solid var(--border);
+      padding: var(--space-sm);
+      text-align: left;
+    }
+
+    table th {
+      background-color: var(--bg-secondary);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    table td {
+      color: var(--text-secondary);
+    }
+
+    blockquote {
+      border-left: 4px solid var(--accent);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: var(--space-xl) 0 var(--space-lg);
+    }
+
     .article-link {
       display: block;
       padding: var(--space-md);
@@ -210,6 +264,7 @@
       margin-bottom: var(--space-xs);
       color: var(--text);
       font-weight: 600;
+      margin-top: 0;
     }
 
     .article-link p {
@@ -230,6 +285,18 @@
       border: none;
       border-top: 1px solid var(--border);
       margin: var(--space-xl) 0 var(--space-lg);
+    }
+
+    .article-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .article-date-small {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      margin-bottom: var(--space-sm);
     }
 
     footer {
@@ -285,22 +352,10 @@
   </header>
 
   <main>
-    <h1>Welcome</h1>
-    <p>Thoughts on cybersecurity, technology, and emergent threats.</p>
-
-    <hr class="section-divider">
-
-    <h2>Latest Articles</h2>
-    <a href="./On_Emergent_Threats.html" class="article-link">
-      <span class="article-date">December 5, 2026</span>
-      <h3>On Emergent Threats</h3>
-      <p>Attackers can vibe-hack. Can we vibe-defend?</p>
-    </a>
-
-    <hr class="section-divider">
-
-    <h2>Research & Presentations</h2>
-    <p>Coming soon...</p>
+    {date && <div class="article-header">
+      <span class="article-date-small">{date}</span>
+    </div>}
+    <slot />
   </main>
 
   <footer>
