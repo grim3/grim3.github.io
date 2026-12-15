@@ -17,8 +17,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
+      - name: Checkout using manual git clone
+        run: |
+          cd ${{ runner.workspace }}
+          git clone --depth 1 https://github.com/${{ github.repository }}.git ${{ github.event.repository.name }}
+          cd ${{ github.event.repository.name }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -28,14 +31,16 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        working-directory: ${{ runner.workspace }}/${{ github.event.repository.name }}
 
       - name: Build
         run: npm run build
+        working-directory: ${{ runner.workspace }}/${{ github.event.repository.name }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ runner.workspace }}/${{ github.event.repository.name }}/dist
 
   deploy:
     if: github.ref == 'refs/heads/main'
