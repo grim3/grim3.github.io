@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -11,12 +11,70 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const html = post.body;
+const { Content } = await render(post);
 ---
 
 <Layout title={post.data.title} date={new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}>
   <article>
     <h1>{post.data.title}</h1>
-    <div set:html={html} />
+    <div class="prose">
+      <Content />
+    </div>
   </article>
 </Layout>
+
+<style>
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-lg);
+    text-wrap: balance;
+  }
+
+  .prose {
+    color: var(--text);
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(h2),
+  .prose :global(h3) {
+    line-height: 1.3;
+    margin: var(--space-xl) 0 var(--space-sm);
+  }
+
+  .prose :global(a) {
+    color: var(--accent-hover);
+    text-underline-offset: 0.15em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-xs);
+  }
+
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    margin-inline: 0;
+    padding-inline-start: var(--space-md);
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    border: 1px solid var(--border);
+    padding: var(--space-xs) var(--space-sm);
+    text-align: left;
+  }
+
+  .prose :global(th) {
+    background-color: var(--bg-secondary);
+  }
+</style>

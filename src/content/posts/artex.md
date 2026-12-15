@@ -50,6 +50,8 @@ The path forward requires three shifts:
 The magnitude of attacks will escalate unless this changes. Automation at scale requires response at scale. 
 
 
-<sub>1</sub> FBI Cyber Advisory, November 13, 2026: https://www.ic3.gov/CSA/2026/261113.pdf
-<sub>2</sub> https://github.com/oritera/Cairn
-<sub>3</sub> https://github.com/vxcontrol/pentagi
+## References
+
+1. [FBI Cyber Advisory, November 13, 2026](https://www.ic3.gov/CSA/2026/261113.pdf)
+2. [Cairn](https://github.com/oritera/Cairn)
+3. [PentAGI](https://github.com/vxcontrol/pentagi)
